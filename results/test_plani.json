@@ -1,0 +1,860 @@
+{
+ "tarih": "2026-12-24T01:54:44",
+ "config": {
+  "proje": "Soru 3 - Saatlik bisiklet talebi tahmini",
+  "tohumlar": [
+   42,
+   123,
+   2026
+  ],
+  "bolme": {
+   "egitim": [
+    "2011-01-01 00:00",
+    "2012-06-30 23:00"
+   ],
+   "dogrulama": [
+    "2012-07-01 00:00",
+    "2012-09-30 23:00"
+   ],
+   "test": [
+    "2012-10-01 00:00",
+    "2012-12-31 23:00"
+   ]
+  },
+  "senaryolar": {
+   "3A": {
+    "W": 24,
+    "h": 1
+   },
+   "3B": {
+    "W": 168,
+    "h": 1
+   },
+   "3C": {
+    "W": 168,
+    "h": 24
+   }
+  },
+  "sinir_agi": {
+   "optimizer": "Adam",
+   "lr": 0.001,
+   "batch": 64,
+   "kayip": "MSE (standardize hedef)",
+   "maks_epoch": 30,
+   "sabir": 5,
+   "olcut": "doğrulama MAE"
+  },
+  "mimariler": {
+   "MLP": "W-128-64-1, ReLU",
+   "1D-CNN": "Conv1d 1-32-64, k=3, ReLU, 2x MaxPool, küresel ortalama yerine düzleştirme, Linear",
+   "LSTM": "tek katman 64, son gizli durum, Linear",
+   "GRU": "tek katman 64, son gizli durum, Linear",
+   "KAN": "W-16-1, kübik B-spline (5 aralık, [-3,3]) + SiLU taban"
+  },
+  "klasik": {
+   "Linear Regression": {},
+   "SVR": {
+    "kernel": "rbf",
+    "C": [
+     1,
+     10,
+     100
+    ],
+    "epsilon": 0.1,
+    "gamma": "scale",
+    "secim": "her senaryoda doğrulama MAE"
+   },
+   "Random Forest": {
+    "n_estimators": 200
+   }
+  },
+  "hazir": {
+   "TabPFN v2": {
+    "checkpoint": "tabpfn-v2-regressor.ckpt",
+    "baglam_siniri": 10000,
+    "cikti": "medyan"
+   },
+   "TabICL v2": {
+    "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+    "cikti": "medyan"
+   },
+   "Chronos-2": {
+    "checkpoint": "amazon/chronos-2",
+    "cikti": "0.5 yüzdeliği",
+    "baglam": "yalnız W saatlik pencere"
+   }
+  },
+  "aciklama": {
+   "tohum": 2026,
+   "gunduz": [
+    8,
+    19
+   ],
+   "ay_basina": 8,
+   "rastgele_blok_tekrar": 20,
+   "permutasyon_tekrar": 10,
+   "ig_adim": 256,
+   "shap_arka_plan": 100
+  },
+  "dayaniklilik": {
+   "tohum": 2026,
+   "eksik": [
+    0.05,
+    0.1
+   ],
+   "gurultu": [
+    0.05,
+    0.1
+   ]
+  },
+  "yogun_saat_kurali": "eğitimde saatlik ortalama talebi en yüksek 6 saat"
+ },
+ "config_sha256": "7b8747f3befc72f133f1b77dd802d3233e268e654fc0c1f26518f0c053426b6b",
+ "main_sha256": "d8d6b9fcdb7726703d494c7b23def1f6e1ff267d06f79a78184934b659e5a260",
+ "temsilciler": {
+  "kural": "3A doğrulama MAE (üç tohum varsa medyan) en düşük",
+  "dogrulama_mae": {
+   "Linear Regression": 58.18629100352004,
+   "SVR": 35.81701039139279,
+   "Random Forest": 35.32237998188406,
+   "MLP": 31.83339579662236,
+   "1D-CNN": 36.38101369619579,
+   "LSTM": 32.28315425715393,
+   "GRU": 30.97869945792284,
+   "KAN": 34.06391738262885,
+   "TabPFN v2": 27.46128382610552,
+   "TabICL v2": 26.762814954571102,
+   "Chronos-2": 63.721735567286395,
+   "Son gözlem": 95.18070652173913,
+   "Mevsimsel naïve": 83.69202898550725
+  },
+  "temsilci": {
+   "klasik": "Random Forest",
+   "sinir": "GRU",
+   "guncel": "TabICL v2"
+  }
+ },
+ "en_iyi_klasik_3B": {
+  "model": "Random Forest",
+  "dogrulama": {
+   "Linear Regression": 41.579545701369774,
+   "SVR": 44.28627670211615,
+   "Random Forest": 35.515144927536234
+  }
+ },
+ "kosular": [
+  {
+   "kosu": "3A-son10000",
+   "model": "Random Forest",
+   "tohum": 123,
+   "val_mae": 35.09100317028985,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "8a81519660ea87453fa8c1a96feb84bf1ce2552c31ee272ea88f114acb0ed16a"
+  },
+  {
+   "kosu": "3A-son10000",
+   "model": "Random Forest",
+   "tohum": 2026,
+   "val_mae": 34.84518342391305,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "1d0cab0f2f9adc78dc52b9fd07751584b6eabed1a940586b68158b83e98449be"
+  },
+  {
+   "kosu": "3A-son10000",
+   "model": "Random Forest",
+   "tohum": 42,
+   "val_mae": 34.99586050724638,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "df48f8e96e4e048ab25d90f342736d406690369f1aead681904091b9f934c76b"
+  },
+  {
+   "kosu": "3A",
+   "model": "1D-CNN",
+   "tohum": 123,
+   "val_mae": 39.14884284148232,
+   "C": null,
+   "en_iyi_epoch": 7,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "1f3d249fe8646e4bb05c17e657aff2c3a85806d2f48e2dd18401b5127d8dc7c3"
+  },
+  {
+   "kosu": "3A",
+   "model": "1D-CNN",
+   "tohum": 2026,
+   "val_mae": 36.38101369619579,
+   "C": null,
+   "en_iyi_epoch": 19,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "d3f96f6dc32cf12b006fec1bcc0a5c86579b3985939634a207807470104c8ab7"
+  },
+  {
+   "kosu": "3A",
+   "model": "1D-CNN",
+   "tohum": 42,
+   "val_mae": 35.480303600337486,
+   "C": null,
+   "en_iyi_epoch": 18,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "9e44f7d2439637c5df74c5f2c8112b326b63ecf6df31d3f98fd541d7c5ba8a71"
+  },
+  {
+   "kosu": "3A",
+   "model": "Chronos-2",
+   "tohum": 42,
+   "val_mae": 63.721735567286395,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": 24,
+   "sha256": "b4a1b528aad76d792d2e9bee0e7cb882c766d5b96eb36d7485052ecf3254ccc3"
+  },
+  {
+   "kosu": "3A",
+   "model": "GRU",
+   "tohum": 123,
+   "val_mae": 30.97869945792284,
+   "C": null,
+   "en_iyi_epoch": 27,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "a555870604e6f86cf14f0ff9901a11f1386a0621d93c113ac5f6bc43b1a2480d"
+  },
+  {
+   "kosu": "3A",
+   "model": "GRU",
+   "tohum": 2026,
+   "val_mae": 30.46961453013449,
+   "C": null,
+   "en_iyi_epoch": 27,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "1656bb401404fe03d584af5a4faf1f2ff4798cd9427c9065a5f54837f77e0442"
+  },
+  {
+   "kosu": "3A",
+   "model": "GRU",
+   "tohum": 42,
+   "val_mae": 31.338820256283917,
+   "C": null,
+   "en_iyi_epoch": 27,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "eba27c020788ba2bc7d0500b0fb65e2d70c7388f3a517325d0155beb8877d291"
+  },
+  {
+   "kosu": "3A",
+   "model": "KAN",
+   "tohum": 123,
+   "val_mae": 34.27590777055327,
+   "C": null,
+   "en_iyi_epoch": 16,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "00ee2c112dedd1c6a825f02789a055c86e91266ef449bf421378551c4fab317b"
+  },
+  {
+   "kosu": "3A",
+   "model": "KAN",
+   "tohum": 2026,
+   "val_mae": 34.06391738262885,
+   "C": null,
+   "en_iyi_epoch": 22,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "bf82f32ecc8a941f8fc6b4615aaf8a5b9a278364164d5c75a7526739813db01f"
+  },
+  {
+   "kosu": "3A",
+   "model": "KAN",
+   "tohum": 42,
+   "val_mae": 33.98316032225584,
+   "C": null,
+   "en_iyi_epoch": 29,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "64aa987cc988aa9ee27b7a8d5e7054f3c396fec2a3429fcefa85b0fc1a4bd4b1"
+  },
+  {
+   "kosu": "3A",
+   "model": "Linear Regression",
+   "tohum": 42,
+   "val_mae": 58.18629100352004,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "b987b2e36688b617272cf9b2076c88cdb080b25217bd67a1d4b6c3723b9fc949"
+  },
+  {
+   "kosu": "3A",
+   "model": "LSTM",
+   "tohum": 123,
+   "val_mae": 32.28315425715393,
+   "C": null,
+   "en_iyi_epoch": 18,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "d1dc1d19e472230bcaaada6ac64c171c3390a58c6eebd74660ee9c4431f106d2"
+  },
+  {
+   "kosu": "3A",
+   "model": "LSTM",
+   "tohum": 2026,
+   "val_mae": 33.24885659204784,
+   "C": null,
+   "en_iyi_epoch": 17,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "2f482c05029834afcecbf0093f4874cb06d0c72b3eda6452acbca2b29a7710f7"
+  },
+  {
+   "kosu": "3A",
+   "model": "LSTM",
+   "tohum": 42,
+   "val_mae": 32.09878884973041,
+   "C": null,
+   "en_iyi_epoch": 26,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "f1992f0b40766d58512694cc6b47952ddf058736d7955a649dfe4661dfb3f88c"
+  },
+  {
+   "kosu": "3A",
+   "model": "MLP",
+   "tohum": 123,
+   "val_mae": 31.676376504565255,
+   "C": null,
+   "en_iyi_epoch": 7,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "c20354934d71c2d146e77b02a0b6bc60dc3f3905535441749a258d4581bbb90f"
+  },
+  {
+   "kosu": "3A",
+   "model": "MLP",
+   "tohum": 2026,
+   "val_mae": 32.43438012585383,
+   "C": null,
+   "en_iyi_epoch": 5,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "0a0fd91ba2fc0d4cf4d6f08203e43c94a99f9c359a1041877ed2eeed6a68dc9f"
+  },
+  {
+   "kosu": "3A",
+   "model": "MLP",
+   "tohum": 42,
+   "val_mae": 31.83339579662236,
+   "C": null,
+   "en_iyi_epoch": 9,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "3a40228ec06c29bc6c28e18ce45c458a41dbeae7d2c3d3f181ad1b9c5edae8da"
+  },
+  {
+   "kosu": "3A",
+   "model": "Random Forest",
+   "tohum": 123,
+   "val_mae": 35.096456068840574,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "89066577844eef2d6e6cfc61ecbbfd24eb9a182da3c8a507d4539174fc0f6261"
+  },
+  {
+   "kosu": "3A",
+   "model": "Random Forest",
+   "tohum": 2026,
+   "val_mae": 35.34081748188406,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "18f9fcc4b78c1ec705e36c5eca70d5b10ea39faea0042a6123e6e707f313872f"
+  },
+  {
+   "kosu": "3A",
+   "model": "Random Forest",
+   "tohum": 42,
+   "val_mae": 35.32237998188406,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "cb5f30d3bd330a2fc5eb7713a977c0c53ef9fbf1d779350028478e56737f906a"
+  },
+  {
+   "kosu": "3A",
+   "model": "SVR",
+   "tohum": 42,
+   "val_mae": 35.81701039139279,
+   "C": 10,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "a3274f4600966533f4f18714b17bb796ba96944f81c8c3c47c4a39864a69c064"
+  },
+  {
+   "kosu": "3A",
+   "model": "TabICL v2",
+   "tohum": 42,
+   "val_mae": 26.762814954571102,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": 12979,
+   "baglam_saat": null,
+   "sha256": "ffd4104d0a73f865930ee10e17183f8988f9d3cf3f9fdb8f92e2fca23264aa3a"
+  },
+  {
+   "kosu": "3A",
+   "model": "TabPFN v2",
+   "tohum": 42,
+   "val_mae": 27.46128382610552,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": 10000,
+   "baglam_saat": null,
+   "sha256": "daf86f65890b1b4e036009cf5bd18032f1359ba70a6337aaee5980b48ba99a94"
+  },
+  {
+   "kosu": "3B+ozellik-ozet",
+   "model": "Random Forest",
+   "tohum": 123,
+   "val_mae": 35.38806385869565,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "36c07dba110ec649b83ba3dbcc8eafae546d2ef6a76000597f9f872967ce796a"
+  },
+  {
+   "kosu": "3B+ozellik-ozet",
+   "model": "Random Forest",
+   "tohum": 2026,
+   "val_mae": 35.133650362318846,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "a3afbc1724ceb073338f07d13682910421f82174d39653f8b8c2b433cf7f6933"
+  },
+  {
+   "kosu": "3B+ozellik-ozet",
+   "model": "Random Forest",
+   "tohum": 42,
+   "val_mae": 34.72268115942029,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "54fe31ab8ea1553c866201488d4e01475359876dd6233aeed7c9109c0686d835"
+  },
+  {
+   "kosu": "3B+ozellik-takvim",
+   "model": "Random Forest",
+   "tohum": 123,
+   "val_mae": 35.73278759057971,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "4032d8935b9a5358fbd96af372c91353d286c6a63dd8c31fc004cc170036fb6f"
+  },
+  {
+   "kosu": "3B+ozellik-takvim",
+   "model": "Random Forest",
+   "tohum": 2026,
+   "val_mae": 35.55779891304348,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "1280ef9248c28c2eb0e6dc386e8b7d711b8a39b234a28846a06e45d39def52e3"
+  },
+  {
+   "kosu": "3B+ozellik-takvim",
+   "model": "Random Forest",
+   "tohum": 42,
+   "val_mae": 35.553999094202894,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "6596b67ca65672681f0fba6869755e6ae96f594e54c3931b2b95d8c5154715ed"
+  },
+  {
+   "kosu": "3B+ozellik",
+   "model": "MLP",
+   "tohum": 123,
+   "val_mae": 32.373047625093655,
+   "C": null,
+   "en_iyi_epoch": 5,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "e521bbf547840be0ef525fa721d13aa04f85033c7125283fe1e1daa1eec3a2fe"
+  },
+  {
+   "kosu": "3B+ozellik",
+   "model": "MLP",
+   "tohum": 2026,
+   "val_mae": 31.392774174023707,
+   "C": null,
+   "en_iyi_epoch": 5,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "388c5190d969939be85817bf2ec1b74f414f939d1a2a08b0dd38022471876fd3"
+  },
+  {
+   "kosu": "3B+ozellik",
+   "model": "MLP",
+   "tohum": 42,
+   "val_mae": 29.640084319783107,
+   "C": null,
+   "en_iyi_epoch": 18,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "a4d579fa9da9c97f3f62ac3b5f8a36c01ed34648955ff721d3c27bfc2cdfc773"
+  },
+  {
+   "kosu": "3B+ozellik",
+   "model": "Random Forest",
+   "tohum": 123,
+   "val_mae": 35.197366394927535,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "0f7f8c5358d0f17c0ae359efe903df72d22806b422924e7f0f51b35ee7b2133d"
+  },
+  {
+   "kosu": "3B+ozellik",
+   "model": "Random Forest",
+   "tohum": 2026,
+   "val_mae": 35.18746603260869,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "cfcb5c00513ac75cdfabfafcdd70d2f9c53769a145a0afad7bb32ea01c122e57"
+  },
+  {
+   "kosu": "3B+ozellik",
+   "model": "Random Forest",
+   "tohum": 42,
+   "val_mae": 34.890606884057966,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "1335b915f903ac9fcfe9cb21218c3bf8ae55bd6e7e79b8501f484152be077880"
+  },
+  {
+   "kosu": "3B",
+   "model": "GRU",
+   "tohum": 123,
+   "val_mae": 29.546541941321692,
+   "C": null,
+   "en_iyi_epoch": 27,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "85cd0ac70e9e6cc2709304f35a4320e8ad24284849f5a020d221a03ed6cd17b9"
+  },
+  {
+   "kosu": "3B",
+   "model": "GRU",
+   "tohum": 2026,
+   "val_mae": 30.332864366060583,
+   "C": null,
+   "en_iyi_epoch": 27,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "0db228c5177dc4403753c07f8a6513d6a38378e59a16d78a22ea740531c4ff60"
+  },
+  {
+   "kosu": "3B",
+   "model": "GRU",
+   "tohum": 42,
+   "val_mae": 30.230242606718146,
+   "C": null,
+   "en_iyi_epoch": 20,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "beb49a1a4dffe7d6e9f49c1d2d31e85644059f271b09f0aa39cc7e831df8ce23"
+  },
+  {
+   "kosu": "3B",
+   "model": "Linear Regression",
+   "tohum": 42,
+   "val_mae": 41.579545701369774,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "7637ed24aa6eb36979d0f87e32cb4f2fe951e08c619a2c66cfe83a969e9b4bf3"
+  },
+  {
+   "kosu": "3B",
+   "model": "MLP",
+   "tohum": 123,
+   "val_mae": 31.42883957263082,
+   "C": null,
+   "en_iyi_epoch": 5,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "922fa2fb7f517dcc82775b1113ad66f9f078902a75288c3460da1a57f2fce156"
+  },
+  {
+   "kosu": "3B",
+   "model": "MLP",
+   "tohum": 2026,
+   "val_mae": 30.592182319623028,
+   "C": null,
+   "en_iyi_epoch": 7,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "c72762db3a2e39089456b0b655d6ab8e088a2c626b347efaf129660cb42c3e00"
+  },
+  {
+   "kosu": "3B",
+   "model": "MLP",
+   "tohum": 42,
+   "val_mae": 30.096653269703406,
+   "C": null,
+   "en_iyi_epoch": 12,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "937d8acef5179e69a9bb0fa783785384382bc4faa701e3439c95952916966b0b"
+  },
+  {
+   "kosu": "3B",
+   "model": "Random Forest",
+   "tohum": 123,
+   "val_mae": 35.68913269927537,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "fcf07ae32d78f52fde60269c9271cf126780d9cbdd64ac2ee1d3cee0af6b7d35"
+  },
+  {
+   "kosu": "3B",
+   "model": "Random Forest",
+   "tohum": 2026,
+   "val_mae": 35.515144927536234,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "b08b94fee9876f2ec272135b8ce9b75c1f031f5b4a7952930e2f86d07fde22c5"
+  },
+  {
+   "kosu": "3B",
+   "model": "Random Forest",
+   "tohum": 42,
+   "val_mae": 35.25221240942029,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "66c992a0d907a6c29c1e52afe2999873ae1ec4dc9e441c19527e383dbe3a1009"
+  },
+  {
+   "kosu": "3B",
+   "model": "SVR",
+   "tohum": 42,
+   "val_mae": 44.28627670211615,
+   "C": 10,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "6f19c8d143d218086b4b56811cf87cf4207aaa186bf12b69c22cba84b8ebd04b"
+  },
+  {
+   "kosu": "3B",
+   "model": "TabICL v2",
+   "tohum": 42,
+   "val_mae": 25.31452349303425,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": 12842,
+   "baglam_saat": null,
+   "sha256": "29da09e37b9e53450b1e842b812093e179a09b2ebeaee6cb5719c58193ee474e"
+  },
+  {
+   "kosu": "3C",
+   "model": "GRU",
+   "tohum": 123,
+   "val_mae": 61.23228449699042,
+   "C": null,
+   "en_iyi_epoch": 25,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "5f5aff2bc3ef466d67d53cf7d40374a1845629cf38485c41e2ba38faea5dcc52"
+  },
+  {
+   "kosu": "3C",
+   "model": "GRU",
+   "tohum": 2026,
+   "val_mae": 66.23292569241065,
+   "C": null,
+   "en_iyi_epoch": 15,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "5f958ea997f2ba78c0cf091771030d78bf9d7c6a045748bae157070d2a255416"
+  },
+  {
+   "kosu": "3C",
+   "model": "GRU",
+   "tohum": 42,
+   "val_mae": 63.54672252278417,
+   "C": null,
+   "en_iyi_epoch": 20,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "454378ced1bab59d32ba01af849cbc1ab0938e661617e88ee4c0456c2977a4a3"
+  },
+  {
+   "kosu": "3C",
+   "model": "Random Forest",
+   "tohum": 123,
+   "val_mae": 54.58819908466819,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "78ca2555d322c189265b95996bb8c0ba93b356d002d308adde2e4b5c580defe4"
+  },
+  {
+   "kosu": "3C",
+   "model": "Random Forest",
+   "tohum": 2026,
+   "val_mae": 54.46618535469108,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "c6ab5daaf9d656ecc0aa83da6e4483a7701c081e6a06f569f59c45f67f0f2006"
+  },
+  {
+   "kosu": "3C",
+   "model": "Random Forest",
+   "tohum": 42,
+   "val_mae": 54.74316018306636,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": null,
+   "baglam_saat": null,
+   "sha256": "522ec2c065d2771645c2ccb0654636f565cef1774b9e116c1f7f7dba9d7f8d0d"
+  },
+  {
+   "kosu": "3C",
+   "model": "TabICL v2",
+   "tohum": 42,
+   "val_mae": 41.73797061841602,
+   "C": null,
+   "en_iyi_epoch": null,
+   "baglam_satiri": 12819,
+   "baglam_saat": null,
+   "sha256": "5ee3e4fad4e76b618ceab0c8b0675f07b6ac418a65692067574cc78c33210e41"
+  }
+ ],
+ "ortanca_tohum": {
+  "3A-son10000|Random Forest": 42,
+  "3A|1D-CNN": 2026,
+  "3A|Chronos-2": 42,
+  "3A|GRU": 123,
+  "3A|KAN": 2026,
+  "3A|Linear Regression": 42,
+  "3A|LSTM": 123,
+  "3A|MLP": 42,
+  "3A|Random Forest": 42,
+  "3A|SVR": 42,
+  "3A|TabICL v2": 42,
+  "3A|TabPFN v2": 42,
+  "3B+ozellik-ozet|Random Forest": 2026,
+  "3B+ozellik-takvim|Random Forest": 2026,
+  "3B+ozellik|MLP": 2026,
+  "3B+ozellik|Random Forest": 2026,
+  "3B|GRU": 42,
+  "3B|Linear Regression": 42,
+  "3B|MLP": 2026,
+  "3B|Random Forest": 2026,
+  "3B|SVR": 42,
+  "3B|TabICL v2": 42,
+  "3C|GRU": 42,
+  "3C|Random Forest": 123,
+  "3C|TabICL v2": 42
+ },
+ "aciklama_hedefleri": [
+  "2012-10-02 16:00:00",
+  "2012-10-04 11:00:00",
+  "2012-10-07 08:00:00",
+  "2012-10-12 12:00:00",
+  "2012-10-12 15:00:00",
+  "2012-10-15 11:00:00",
+  "2012-10-20 08:00:00",
+  "2012-10-25 18:00:00",
+  "2012-10-04 20:00:00",
+  "2012-10-06 07:00:00",
+  "2012-10-06 22:00:00",
+  "2012-10-10 04:00:00",
+  "2012-10-20 02:00:00",
+  "2012-10-22 07:00:00",
+  "2012-10-25 23:00:00",
+  "2012-10-30 23:00:00",
+  "2012-11-05 16:00:00",
+  "2012-11-09 12:00:00",
+  "2012-11-11 09:00:00",
+  "2012-11-14 11:00:00",
+  "2012-11-14 16:00:00",
+  "2012-11-19 19:00:00",
+  "2012-11-20 12:00:00",
+  "2012-11-25 12:00:00",
+  "2012-11-01 04:00:00",
+  "2012-11-05 23:00:00",
+  "2012-11-11 23:00:00",
+  "2012-11-14 03:00:00",
+  "2012-11-14 21:00:00",
+  "2012-11-20 05:00:00",
+  "2012-11-25 05:00:00",
+  "2012-11-30 06:00:00",
+  "2012-12-07 12:00:00",
+  "2012-12-17 12:00:00",
+  "2012-12-19 17:00:00",
+  "2012-12-25 15:00:00",
+  "2012-12-27 17:00:00",
+  "2012-12-29 15:00:00",
+  "2012-12-30 12:00:00",
+  "2012-12-30 13:00:00",
+  "2012-12-01 01:00:00",
+  "2012-12-10 21:00:00",
+  "2012-12-13 06:00:00",
+  "2012-12-13 20:00:00",
+  "2012-12-14 01:00:00",
+  "2012-12-22 04:00:00",
+  "2012-12-28 06:00:00",
+  "2012-12-31 23:00:00"
+ ],
+ "yogun_saatler": [
+  8,
+  13,
+  16,
+  17,
+  18,
+  19
+ ],
+ "ana_olcut": "MAE"
+}

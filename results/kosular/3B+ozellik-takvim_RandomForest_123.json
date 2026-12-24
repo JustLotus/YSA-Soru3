@@ -1,0 +1,14 @@
+{
+ "kosu": "3B+ozellik-takvim",
+ "model": "Random Forest",
+ "tohum": 123,
+ "val_mae": 35.73278759057971,
+ "egitim_satiri": 12842,
+ "girdi": 178,
+ "sure_s": 95.64421410008799,
+ "val_tahmin_s": 0.14308899990282953,
+ "tepe_gpu_MB": null,
+ "model_MB": 37.87284278869629,
+ "sha256": "4032d8935b9a5358fbd96af372c91353d286c6a63dd8c31fc004cc170036fb6f",
+ "sabit_sutun": 0
+}

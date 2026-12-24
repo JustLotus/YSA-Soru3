@@ -1,0 +1,15 @@
+{
+ "kosu": "3A",
+ "model": "TabPFN v2",
+ "tohum": 42,
+ "val_mae": 27.46128382610552,
+ "egitim_satiri": 12979,
+ "girdi": 24,
+ "sure_s": 2.600753500009887,
+ "val_tahmin_s": 36.372693600016646,
+ "tepe_gpu_MB": 1499.2333984375,
+ "model_MB": 0.000438690185546875,
+ "sha256": "daf86f65890b1b4e036009cf5bd18032f1359ba70a6337aaee5980b48ba99a94",
+ "baglam_satiri": 10000,
+ "sabit_sutun": 0
+}

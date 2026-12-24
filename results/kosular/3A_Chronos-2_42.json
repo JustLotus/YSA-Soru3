@@ -1,0 +1,15 @@
+{
+ "kosu": "3A",
+ "model": "Chronos-2",
+ "tohum": 42,
+ "val_mae": 63.721735567286395,
+ "egitim_satiri": 12979,
+ "girdi": 24,
+ "sure_s": 12.65454610006418,
+ "val_tahmin_s": 0.7262990999734029,
+ "tepe_gpu_MB": 521.76806640625,
+ "model_MB": 0.00043964385986328125,
+ "sha256": "b4a1b528aad76d792d2e9bee0e7cb882c766d5b96eb36d7485052ecf3254ccc3",
+ "baglam_saat": 24,
+ "sabit_sutun": 0
+}

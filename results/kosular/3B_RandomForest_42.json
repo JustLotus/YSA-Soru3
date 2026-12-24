@@ -1,0 +1,14 @@
+{
+ "kosu": "3B",
+ "model": "Random Forest",
+ "tohum": 42,
+ "val_mae": 35.25221240942029,
+ "egitim_satiri": 12842,
+ "girdi": 168,
+ "sure_s": 26.290431199944578,
+ "val_tahmin_s": 0.03629780001938343,
+ "tepe_gpu_MB": null,
+ "model_MB": 37.823533058166504,
+ "sha256": "66c992a0d907a6c29c1e52afe2999873ae1ec4dc9e441c19527e383dbe3a1009",
+ "sabit_sutun": 0
+}

@@ -1,0 +1,15 @@
+{
+ "kosu": "3B",
+ "model": "TabICL v2",
+ "tohum": 42,
+ "val_mae": 25.31452349303425,
+ "egitim_satiri": 12842,
+ "girdi": 168,
+ "sure_s": 4.613356599933468,
+ "val_tahmin_s": 52.62161060003564,
+ "tepe_gpu_MB": 8378.82958984375,
+ "model_MB": 0.0004634857177734375,
+ "sha256": "29da09e37b9e53450b1e842b812093e179a09b2ebeaee6cb5719c58193ee474e",
+ "baglam_satiri": 12842,
+ "sabit_sutun": 0
+}

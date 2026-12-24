@@ -1,0 +1,8 @@
+{
+ "model": "Random Forest",
+ "dogrulama": {
+  "Linear Regression": 41.579545701369774,
+  "SVR": 44.28627670211615,
+  "Random Forest": 35.515144927536234
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "gozlem": 17379,
+ "tekrar": 0,
+ "duzenli_indeks": 17544,
+ "eksik": 165,
+ "eksik_blok": 75,
+ "en_uzun_blok": 36,
+ "eksik_grup": {
+  "train": 125,
+  "test": 40
+ },
+ "sifir_talep": 0,
+ "pencere_sayilari": {
+  "3A": [
+   12979,
+   2208,
+   2168
+  ],
+  "3B": [
+   12842,
+   2208,
+   2168
+  ],
+  "3C": [
+   12819,
+   2185,
+   2145
+  ]
+ },
+ "ortak": {
+  "val": 2185,
+  "test": 2145
+ },
+ "kontroller": {
+  "3A": {
+   "son_girdi_origin": true,
+   "ufuk": true,
+   "pencere": true,
+   "hedef_gozlenmis": true,
+   "sinir": true,
+   "ileri_doldurma_nedensel": true,
+   "girdi_eksik": 0,
+   "gelecek_mudahale_testi": "200/200 pencere değişmedi"
+  },
+  "3B": {
+   "son_girdi_origin": true,
+   "ufuk": true,
+   "pencere": true,
+   "hedef_gozlenmis": true,
+   "sinir": true,
+   "ileri_doldurma_nedensel": true,
+   "girdi_eksik": 0,
+   "gelecek_mudahale_testi": "200/200 pencere değişmedi"
+  },
+  "3C": {
+   "son_girdi_origin": true,
+   "ufuk": true,
+   "pencere": true,
+   "hedef_gozlenmis": true,
+   "sinir": true,
+   "ileri_doldurma_nedensel": true,
+   "girdi_eksik": 0,
+   "gelecek_mudahale_testi": "200/200 pencere değişmedi"
+  }
+ },
+ "cikarilan": [
+  "casual",
+  "registered",
+  "instant",
+  "weathersit",
+  "temp",
+  "atemp",
+  "hum",
+  "windspeed"
+ ],
+ "hour_csv_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f"
+}

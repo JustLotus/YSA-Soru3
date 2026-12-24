@@ -1,0 +1,23 @@
+{
+ "tarih": "2026-12-23T23:31:46",
+ "python": "3.12.10",
+ "isletim": "Windows-11-10.0.26300-SP0",
+ "islemci": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+ "cuda": "13.2",
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "gpu_bellek_GB": 15.9,
+ "paketler": {
+  "torch": "2.16.0+cu132",
+  "tabpfn": "10.5.0",
+  "tabicl": "2.2.1",
+  "chronos-forecasting": "3.0.0",
+  "transformers": "5.27.1",
+  "scikit-learn": "1.10.0",
+  "shap": "0.54.1",
+  "statsmodels": "0.15.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ }
+}

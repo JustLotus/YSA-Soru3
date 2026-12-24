@@ -1,0 +1,23 @@
+{
+ "kural": "3A doğrulama MAE (üç tohum varsa medyan) en düşük",
+ "dogrulama_mae": {
+  "Linear Regression": 58.18629100352004,
+  "SVR": 35.81701039139279,
+  "Random Forest": 35.32237998188406,
+  "MLP": 31.83339579662236,
+  "1D-CNN": 36.38101369619579,
+  "LSTM": 32.28315425715393,
+  "GRU": 30.97869945792284,
+  "KAN": 34.06391738262885,
+  "TabPFN v2": 27.46128382610552,
+  "TabICL v2": 26.762814954571102,
+  "Chronos-2": 63.721735567286395,
+  "Son gözlem": 95.18070652173913,
+  "Mevsimsel naïve": 83.69202898550725
+ },
+ "temsilci": {
+  "klasik": "Random Forest",
+  "sinir": "GRU",
+  "guncel": "TabICL v2"
+ }
+}

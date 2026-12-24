@@ -1,0 +1,13 @@
+{
+ "proje": "Soru 3 - Saatlik bisiklet talebi tahmini",
+ "tohumlar": [42, 123, 2026],
+ "bolme": {"egitim": ["2011-01-01 00:00", "2012-06-30 23:00"], "dogrulama": ["2012-07-01 00:00", "2012-09-30 23:00"], "test": ["2012-10-01 00:00", "2012-12-31 23:00"]},
+ "senaryolar": {"3A": {"W": 24, "h": 1}, "3B": {"W": 168, "h": 1}, "3C": {"W": 168, "h": 24}},
+ "sinir_agi": {"optimizer": "Adam", "lr": 0.001, "batch": 64, "kayip": "MSE (standardize hedef)", "maks_epoch": 30, "sabir": 5, "olcut": "doğrulama MAE"},
+ "mimariler": {"MLP": "W-128-64-1, ReLU", "1D-CNN": "Conv1d 1-32-64, k=3, ReLU, 2x MaxPool, küresel ortalama yerine düzleştirme, Linear", "LSTM": "tek katman 64, son gizli durum, Linear", "GRU": "tek katman 64, son gizli durum, Linear", "KAN": "W-16-1, kübik B-spline (5 aralık, [-3,3]) + SiLU taban"},
+ "klasik": {"Linear Regression": {}, "SVR": {"kernel": "rbf", "C": [1, 10, 100], "epsilon": 0.1, "gamma": "scale", "secim": "her senaryoda doğrulama MAE"}, "Random Forest": {"n_estimators": 200}},
+ "hazir": {"TabPFN v2": {"checkpoint": "tabpfn-v2-regressor.ckpt", "baglam_siniri": 10000, "cikti": "medyan"}, "TabICL v2": {"checkpoint": "tabicl-regressor-v2-20260212.ckpt", "cikti": "medyan"}, "Chronos-2": {"checkpoint": "amazon/chronos-2", "cikti": "0.5 yüzdeliği", "baglam": "yalnız W saatlik pencere"}},
+ "aciklama": {"tohum": 2026, "gunduz": [8, 19], "ay_basina": 8, "rastgele_blok_tekrar": 20, "permutasyon_tekrar": 10, "ig_adim": 256, "shap_arka_plan": 100},
+ "dayaniklilik": {"tohum": 2026, "eksik": [0.05, 0.10], "gurultu": [0.05, 0.10]},
+ "yogun_saat_kurali": "eğitimde saatlik ortalama talebi en yüksek 6 saat"
+}

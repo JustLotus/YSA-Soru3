@@ -1,0 +1,14 @@
+{
+ "kosu": "3A",
+ "model": "Linear Regression",
+ "tohum": 42,
+ "val_mae": 58.18629100352004,
+ "egitim_satiri": 12979,
+ "girdi": 24,
+ "sure_s": 3.6499440000625327,
+ "val_tahmin_s": 0.0006391999777406454,
+ "tepe_gpu_MB": null,
+ "model_MB": 0.0010137557983398438,
+ "sha256": "b987b2e36688b617272cf9b2076c88cdb080b25217bd67a1d4b6c3723b9fc949",
+ "sabit_sutun": 0
+}

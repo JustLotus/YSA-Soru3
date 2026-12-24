@@ -1,0 +1,9 @@
+models/
+data/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.joblib
+*.ckpt
+Rapor.html
